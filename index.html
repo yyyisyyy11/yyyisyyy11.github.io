@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lunhan Yan</title>
+<meta name="description" content="Lunhan Yan — undergraduate in Computer Science and Technology at SUSTech, working on computer architecture and hardware–software co-design.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+  <header>
+    <h1>Lunhan Yan</h1>
+    <p class="lead">
+      Undergraduate in Computer Science and Technology<br>
+      Southern University of Science and Technology
+    </p>
+    <p class="links">
+      <a href="mailto:12412823@mail.sustech.edu.cn">Email</a>
+      <span class="sep">·</span>
+      <a href="https://github.com/yyyisyyy11">GitHub</a>
+    </p>
+  </header>
+
+  <section>
+    <h2>Research Interests</h2>
+    <p>
+      Computer architecture, hardware–software co-design, in-memory computing,
+      and systems for efficient machine learning.
+    </p>
+  </section>
+
+  <section>
+    <h2>Research</h2>
+
+    <div class="item">
+      <div class="row">
+        <span class="title">SPONGE Computing Lab, HKUST CSE</span>
+        <span class="date">Sep 2026 – Present</span>
+      </div>
+      <p class="sub">Research Intern &middot; Supervisor: Prof. Chaojian Li</p>
+      <p>
+        Working on hardware acceleration for 3D Gaussian Splatting rendering,
+        within a group focused on co-design across algorithms, hardware and
+        infrastructure for efficient AI systems.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+
+    <div class="item">
+      <div class="row">
+        <span class="title">OpenCV — ONNX <code>DynamicQuantizeLinear</code></span>
+        <span class="date">May – Jul 2026</span>
+      </div>
+      <p class="sub">
+        Merged pull request &middot;
+        <a href="https://github.com/opencv/opencv/pull/29018">opencv/opencv #29018</a>
+      </p>
+      <p>
+        Implemented the ONNX <code>DynamicQuantizeLinear</code> operator (opset 11)
+        in OpenCV's DNN module — 416 lines across 6 files — enabling runtime int8
+        post-training quantization that derives scale and zero-point from activation
+        statistics with no calibration data. Worked around the framework's
+        single-dtype-per-layer constraint by packing the FP32 scale into four raw
+        bytes of a <code>CV_8S</code> blob for downstream decoding. Validated
+        against all three official ONNX conformance cases; all 42 existing
+        quantization regression tests pass.
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="row">
+        <span class="title">FPGA-Based Matrix Calculator</span>
+        <span class="date">Fall 2025</span>
+      </div>
+      <p class="sub">Verilog &middot; FSM &middot; CDC &middot; UART</p>
+      <p>
+        Built an end-to-end 8×8 matrix multiplier on FPGA, from UART protocol
+        parsing to a MAC datapath. The design uses a dual-FSM control plane — a
+        57-state system scheduler and a 14-state cycle-accurate ALU — with a
+        two-stage DFF synchronizer and pulse-driven handshaking for reliable
+        cross-clock-domain ingestion, achieving a deterministic 1,603-cycle
+        turnaround. An address-generation swap in the AGU eliminates the
+        <em>O</em>(<em>N</em>²) transpose cost, and the datapath synthesizes with
+        auto-inferred DSP48 slices and distributed RAM.
+      </p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+
+    <div class="item">
+      <div class="row">
+        <span class="title">Southern University of Science and Technology</span>
+        <span class="date">Aug 2024 – Jun 2028 (expected)</span>
+      </div>
+      <p class="sub">B.Eng. in Computer Science and Technology &middot; GPA 3.84 / 4.00</p>
+      <p>
+        Coursework: Computer Organization, Digital Logic, Algorithm Design and
+        Analysis (Honors), Artificial Intelligence (Honors), Discrete Mathematics,
+        Linear Algebra, Probability and Statistics.
+      </p>
+    </div>
+
+    <div class="item">
+      <div class="row">
+        <span class="title">Hong Kong University of Science and Technology</span>
+        <span class="date">Sep 2026 – Dec 2026</span>
+      </div>
+      <p class="sub">Exchange student, Department of Computer Science and Engineering</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Last updated: September 2026</p>
+  </footer>
+
+</main>
+</body>
+</html>
