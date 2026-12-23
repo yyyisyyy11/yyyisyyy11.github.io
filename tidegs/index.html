@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://tidegs-review-yyyisyyy11.pages.dev/notes; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>TideGS · 实验审阅</title>
 <style>*{box-sizing:border-box}
 :root{--ink:#292929;--sub:#646464;--muted:#747474;--rule:#e3e3e3;--tint:#f2f2f2;--teal:#4c4c4c;--bg:#f9f9f9;--serif:"Times New Roman",Times,"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;--bar:74px;--rail:252px;--panel:0px;color-scheme:light}
@@ -775,7 +775,7 @@ async function pullNotes(){
  reading=(async()=>{
   let rows;
   do{
-   const r=await fetch(sharedAPI+'?after='+cursor,{signal:AbortSignal.timeout(10000)});
+   const r=await fetch(sharedAPI+'?after='+cursor,{signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error();
    rows=await r.json();
    for(const row of rows){
@@ -790,7 +790,7 @@ async function pullNotes(){
 }
 async function publishNote(event){
  try{
-  const r=await fetch(sharedAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(event),signal:AbortSignal.timeout(12000)});
+  const r=await fetch(sharedAPI,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(event),signal:AbortSignal.timeout(22000)});
   if(!r.ok){toast(r.status===429?'操作频繁，请稍后重试':'提交失败，内容已保留');return false}
   if(reading)await reading;
   await pullNotes();
