@@ -260,6 +260,11 @@ body{font-family:var(--serif);text-rendering:optimizeLegibility}
 .sect .label{font-weight:bold}
 .sect>.latex{position:absolute;right:0}
 .tableWrap{overflow-x:auto;margin:10px auto 14px}
+.plainTableWrap{overflow-x:auto;margin:10px auto 18px}
+.plainTable{width:100%;border-collapse:collapse;font-size:14px;line-height:1.45}
+.plainTable th,.plainTable td{padding:7px 9px;border-bottom:1px solid #bbb;text-align:left;vertical-align:top}
+.plainTable th{font-weight:bold;border-top:1px solid #555}
+.plainTable a{white-space:nowrap}
 .sheet{position:relative;min-width:var(--min)}
 #b-matrix .sheet{min-width:0;max-width:660px;margin:auto}
 .sheet>img{width:100%;height:auto;display:block}
@@ -536,6 +541,10 @@ function experiments(key){
      block('bs128-result','BSZ 128 双节点结果','<p>'+rich(doc.result)+' <a href="#data" id="showTimes">时间分解（表 A.2）</a></p>','articleText')+
      diagram('efficiency','equation','1');
  }
+function plainTable(rows,id){
+ const [header,...body]=rows;
+ return '<div class="plainTableWrap"><table class="plainTable" id="'+esc(id)+'"><thead><tr>'+header.map(v=>'<th scope="col">'+rich(v||'—')+'</th>').join('')+'</tr></thead><tbody>'+body.map(row=>'<tr>'+row.map(v=>'<td>'+rich(v||'—')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
  let count=0,label='实验设计';
  const tableNames={
     E2:[['consistency','最终重建质量与训练时间']],
@@ -556,6 +565,10 @@ function experiments(key){
       return head(s);
     }
     if(type==='table'){
+      if(key==='E3'){
+        const title=count++===0?'E3 吞吐与加速比数据':'E3 原始数据来源';
+        return head(title)+block('e3-table'+count,title,plainTable(s,'e3-table-'+count));
+      }
       const [name,title]=tableNames[key][count];
       label=title;
       const num=prefix[key]+count++;
